@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#03157e" />
+    <title>С Новым годом!</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="viewport" aria-label="Новогоднее поздравление">
+      <section class="greeting" aria-label="Замурррчательного Нового года">
+        <div class="snowflake snowflake--upper" aria-hidden="true">
+          <img src="./public/assets/snowflake-3.svg" alt="" />
+        </div>
+        <div class="snowflake snowflake--left" aria-hidden="true">
+          <img src="./public/assets/snowflake-3.svg" alt="" />
+        </div>
+        <div class="snowflake snowflake--middle" aria-hidden="true">
+          <img src="./public/assets/snowflake-1.svg" alt="" />
+        </div>
+
+        <img class="tree tree--right" src="./public/assets/tree.png" alt="" />
+        <img class="tree tree--left" src="./public/assets/tree.png" alt="" />
+
+        <h1>Замурррчательного<br />Нового года!</h1>
+
+        <video
+          class="cat-source"
+          src="./cat_movie.mp4"
+          autoplay
+          muted
+          playsinline
+          preload="auto"
+          aria-label="Видео с котом"
+        ></video>
+        <canvas class="cat-video" width="1292" height="1604" aria-label="Видео с котом"></canvas>
+
+        <p class="wish" aria-hidden="true">Все сбудется!</p>
+      </section>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>
