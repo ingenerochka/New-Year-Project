@@ -4,12 +4,16 @@ const canvas = document.querySelector(".cat-video");
 const context = canvas.getContext("2d", { willReadFrequently: true });
 
 function fitScene() {
-  const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1180);
+  const viewport = window.visualViewport;
+  const width = viewport?.width ?? document.documentElement.clientWidth;
+  const height = viewport?.height ?? window.innerHeight;
+  const scale = Math.min(width / 1920, height / 1180, 1);
   scene.style.setProperty("--scene-scale", String(scale));
 }
 
 fitScene();
 window.addEventListener("resize", fitScene);
+window.visualViewport?.addEventListener("resize", fitScene);
 
 video.addEventListener("loadedmetadata", () => {
   canvas.width = video.videoWidth;
