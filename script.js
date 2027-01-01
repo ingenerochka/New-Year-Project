@@ -1,5 +1,6 @@
 const scene = document.querySelector(".greeting");
 const video = document.querySelector(".cat-source");
+const purr = document.querySelector(".cat-purr");
 const canvas = document.querySelector(".cat-video");
 const context = canvas.getContext("2d", { willReadFrequently: true });
 
@@ -45,6 +46,21 @@ function scheduleFrame() {
 }
 
 video.addEventListener("play", scheduleFrame);
+
+function playPurr() {
+  purr.play().catch(() => {
+    // Audio autoplay may require a user gesture in the browser.
+    const resumePurr = () => {
+      purr.play().catch(() => {});
+      window.removeEventListener("pointerdown", resumePurr);
+      window.removeEventListener("keydown", resumePurr);
+    };
+    window.addEventListener("pointerdown", resumePurr, { once: true });
+    window.addEventListener("keydown", resumePurr, { once: true });
+  });
+}
+
+video.addEventListener("play", playPurr);
 
 video.addEventListener("ended", () => {
   video.pause();
